@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOBU WORLD</title>
+    <style>
+        /* Core Styling Configurations */
+        html {
+            scroll-behavior: smooth;
+            background-color: #030303;
+            color: #ffffff;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: hidden;
+        }
+
+        body, section {
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Static Grainy Starfield Visual Overlay */
+        .stars-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(20,20,20,0.4) 0%, rgba(0,0,0,0.9) 100%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Section Configurations */
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 40px 20px;
+            box-sizing: border-box;
+        }
+
+        /* Top Sticky Navigation Bar */
+        header {
+            position: fixed;
+            top: 25px;
+            right: 50px;
+            z-index: 1000;
+        }
+
+        nav a {
+            color: #555;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            font-size: 0.95rem;
+            transition: color 0.3s, border-color 0.3s;
+            padding-bottom: 5px;
+            border-bottom: 2px solid transparent;
+        }
+
+        nav a.active, nav a:hover {
+            color: #fff;
+            border-color: #fff;
+        }
+
+        /* Y2K Stylized Chrome Text Effect Header */
+        .chrome-title {
+            font-size: 7rem;
+            font-weight: 900;
+            margin: 0;
+            letter-spacing: 12px;
+            background: linear-gradient(to bottom, #ffffff 0%, #a1a1a1 45%, #333333 50%, #ffffff 55%, #666666 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0px 0px 15px rgba(255, 255, 255, 0.15));
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            letter-spacing: 8px;
+            color: #666;
+            font-size: 0.9rem;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        /* Card Presentation Grids */
+        .roster-section h2 {
+            font-size: 1.8rem;
+            letter-spacing: 5px;
+            margin-bottom: 40px;
+            color: #e5e5e5;
+            border-bottom: 1px solid #222;
+            padding-bottom: 10px;
+            width: 80%;
+            max-width: 1000px;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+            width: 80%;
+            max-width: 1000px;
+        }
+
+        /* Dynamic Live Discord Profile Containers */
+        .profile-pill {
+            background: rgba(10, 10, 10, 0.75);
+            border: 1px solid #1a1a1a;
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            backdrop-filter: blur(8px);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.4s;
+        }
+
+        .profile-pill:hover {
+            transform: translateY(-8px);
+            border-color: #ffffff;
+        }
+
+        .profile-pill img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            border: 2px solid #222;
+            margin-bottom: 15px;
+        }
+
+        .profile-pill h3 {
+            margin: 10px 0 5px 0;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        .profile-pill p {
+            margin: 0;
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        /* Floating Audio Stream Interface Console */
+        .audio-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(15, 15, 15, 0.9);
+            border: 1px solid #222;
+            padding: 12px 25px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .audio-widget button {
+            background: none;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: inherit;
+        }
+
+        .track-info {
+            font-size: 0.75rem;
+            color: #666;
+            letter-spacing: 1px;
+        }
+
+        #volume-control {
+            width: 80px;
+            accent-color: #fff;
+        }
+
+        /* Hiding the YouTube Audio Iframe off-screen */
+        #youtube-audio-engine {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars-overlay"></div>
+
+    <div id="youtube-audio-engine">
+        <iframe id="yt-player" src="https://www.youtube.com/embed/x21EVd275qI?enablejsapi=1&controls=0&rel=0" allow="autoplay"></iframe>
+    </div>
+
+    <header>
+        <nav>
+            <a href="#home" class="nav-link active">HOME</a>
+            <a href="#owners-section" class="nav-link">OWNERS</a>
+            <a href="#respected-section" class="nav-link">RESPECTED</a>
+            <a href="#members-section" class="nav-link">MEMBERS</a>
+        </nav>
+    </header>
+
+    <section id="home">
+        <div class="logo-wrapper">
+            <h1 class="chrome-title">NOBU</h1>
+            <p class="subtitle">IT'S ALL ABOUT NOBU</p>
+        </div>
+    </section>
+
+    <section id="owners-section" class="roster-section">
+        <h2>LEADERSHIP / OWNERS</h2>
+        <div class="grid-layout" id="owners-grid"></div>
+    </section>
+
+    <section id="respected-section" class="roster-section">
+        <h2>RESPECTED</h2>
+        <div class="grid-layout" id="respected-grid"></div>
+    </section>
+
+    <section id="members-section" class="roster-section">
+        <h2>MEMBERS</h2>
+        <div class="grid-layout" id="members-grid"></div>
+    </section>
+
+    <div class="audio-widget">
+        <button id="audio-toggle">▶ PLAY</button>
+        <span class="track-info">Active Track</span>
+        <input type="range" id="volume-control" min="0" max="100" value="50">
+    </div>
+
+    <script>
+        const CREW_ROSTER = {
+            owners: ["1317114633869459507", "1035454571268542485"],
+            respected: ["1281429885381771264", "1218752974084378687", "1472654084896067667", "1232657995108716647", "1082980887098036294"],
+            members: ["1415012345377460285", "1293572049079500902", "1106818714675978260"]
+        };
+
+        function generateCardStructure(id, targetGridId) {
+            const grid = document.getElementById(targetGridId);
+            const card = document.createElement("div");
+            card.className = "profile-pill";
+            card.id = `user-${id}`;
+            
+            card.innerHTML = `
+                <img id="avatar-${id}" src="https://standaloneinstaller.com/upload/avatar.png" alt="Avatar">
+                <h3 id="name-${id}">Connecting...</h3>
+                <p id="status-${id}">Offline</p>
+            `;
+            grid.appendChild(card);
+        }
+
+        function setupRosterGrids() {
+            CREW_ROSTER.owners.forEach(id => generateCardStructure(id, "owners-grid"));
+            CREW_ROSTER.respected.forEach(id => generateCardStructure(id, "respected-grid"));
+            CREW_ROSTER.members.forEach(id => generateCardStructure(id, "members-grid"));
+        }
+
+        async function syncDiscordStatus(id) {
+            try {
+                const response = await fetch(`https://api.lanyard.rest/v1/users/${id}`);
+                const json = await response.json();
+                
+                if (json.success) {
+                    const data = json.data;
+                    const username = data.discord_user.username;
+                    const avatarHash = data.discord_user.avatar;
+                    
+                    const avatarUrl = avatarHash 
+                        ? `https://cdn.discordapp.com/avatars/${id}/${avatarHash}.png`
+                        : `https://canvas.lyon.kg/identicon/${id}`;
+                        
+                    document.getElementById(`avatar-${id}`).src = avatarUrl;
+                    document.getElementById(`name-${id}`).innerText = username.toUpperCase();
+                    
+                    let liveStatus = data.discord_status.toUpperCase();
+                    if (data.activities && data.activities.length > 0) {
+                        const custom = data.activities.find(act => act.type === 4);
+                        if (custom && custom.state) {
+                            liveStatus = custom.state;
+                        }
+                    }
+                    document.getElementById(`status-${id}`).innerText = liveStatus;
+                }
+            } catch (e) {
+                console.error("Lanyard payload failure for ID:", id);
+            }
+        }
+
+        function updateAllStatuses() {
+            const allIds = [...CREW_ROSTER.owners, ...CREW_ROSTER.respected, ...CREW_ROSTER.members];
+            allIds.forEach(id => syncDiscordStatus(id));
+        }
+
+        const sections = document.querySelectorAll("section");
+        const navLinks = document.querySelectorAll(".nav-link");
+
+        window.addEventListener("scroll", () => {
+            let current = "";
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 60) {
+                    current = section.getAttribute("id");
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove("active");
+                if (link.getAttribute("href").includes(current)) {
+                    link.classList.add("active");
+                }
+            });
+        });
+
+        let player;
+        const playBtn = document.getElementById("audio-toggle");
+        const volumeSlider = document.getElementById("volume-control");
+
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('yt-player', {
+                events: {
+                    'onReady': onPlayerReady
+                }
+            });
+        }
+
+        function onPlayerReady(event) {
+            player.setVolume(50);
+            
+            playBtn.addEventListener("click", () => {
+                const state = player.getPlayerState();
+                if (state === 1) {
+                    player.pauseVideo();
+                    playBtn.innerText = "▶ PLAY";
+                } else {
+                    player.playVideo();
+                    playBtn.innerText = "⏸ PAUSE";
+                }
+            });
+
+            volumeSlider.addEventListener("input", (e) => {
+                player.setVolume(e.target.value);
+            });
+        }
+
+        const tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        const firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+        setupRosterGrids();
+        updateAllStatuses();
+        setInterval(updateAllStatuses, 15000);
+    </script>
+</body>
+</html>
